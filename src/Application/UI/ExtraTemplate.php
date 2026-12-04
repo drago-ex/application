@@ -9,6 +9,10 @@ use Nette\Security\User;
 use stdClass;
 
 
+/**
+ * Base of the template classes of a project with the default variables of Nette, a copy of DefaultTemplate, which is
+ * final; Nette fills a default variable only into a property the template class declares.
+ */
 abstract class ExtraTemplate extends Template
 {
 	public Presenter $presenter;

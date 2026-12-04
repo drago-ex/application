@@ -5,7 +5,7 @@ Use this file as package-specific guidance when working in this repository. Keep
 ## Package Overview
 - **Package**: `drago-ex/application`
 - **Type**: library
-- **Purpose**: Extension for Nette Framework, providing reusable UI components, alert types, and flash message handling.
+- **Purpose**: Extension for Nette Framework, providing base classes of controls, templates and form factories, and flash message types.
 - **PHP**: >=8.3 <9
 - **Runtime dependencies**: nette/application (^3.2), nette/security (^3.1), nette/utils (^4.0, Translator and HtmlStringable are used directly), nette/forms (^3.1), latte/latte (^3.0)
 - **License**: MIT
@@ -17,11 +17,10 @@ Use this file as package-specific guidance when working in this repository. Keep
 - `composer.json`: package metadata, dependency constraints, autoloading, and available Composer scripts.
 
 ## Key Parts
-- `Drago\Application\UI\ExtraControl`: control with presenter helpers: `isAjax()`, `addFlashMessage()`, `addRedraw()` and `addRedirect()` act on the presenter, not the control. There is no payload helper on purpose: drago-ex/component sets its payload itself, so it works in any Nette Control.
-- `Factory`: typed form factory that sets the translator; `ExtraTemplate`: base template with the standard Nette variables.
-- `src/assets/latte`: widgets copied into projects by drago-tools; `src/assets/*.js`: Naja extensions (each toast is shown once).
-- `@toast` is written in the classes of compostrap (`toast-status theme-<type>` with an icon, the container at the bottom right, `role=alert` only for danger); its styles are the module `dialogs` of compostrap, the package ships no CSS.
-- Tests stub the presenter and template (`tests/Application/UI`); the Latte widgets are compiled and rendered in `TemplatesTest.phpt`.
+- `Drago\Application\UI\ExtraControl`: control with presenter helpers: `isAjax()`, `addFlashMessage()`, `addRedraw()` and `addRedirect()` act on the presenter, not the control. There is no payload helper on purpose: the trait `Drago\UI\Dialog` of drago-ex/drago-ui sets its payload itself, so it works in any Nette Control. The translator of the control is its `$translator`, otherwise the one of the presenter (`getTranslator()` of `TranslatorAdapter` of drago-ex/translator, found by `method_exists`, so the package does not depend on it); `createTemplate()` sets it to the template of the control, because `TranslatorAdapter` sets it only to the template of the presenter; it sets it also when it is null, so `|translate` works without a translator and print the message unchanged (as Contributte Datagrid works with and without one). Projects need not pass the translator to controls by hand.
+- `Factory`: typed form factory that sets the translator; `ExtraTemplate`: base template with the standard Nette variables, a copy of Nette's final `DefaultTemplate` (Nette fills a default variable only into a declared property, so keep them all); `Flashes`: only the shape of a flash message for `{varType}`, never created (the messages are `stdClass`).
+- The package is PHP only: no assets, widgets or translations. The widgets of flash messages, toasts and tables, their Naja scripts and their translations are in drago-ex/drago-ui.
+- Tests stub the presenter and template (`tests/Application/UI`).
 
 ## Dependencies
 

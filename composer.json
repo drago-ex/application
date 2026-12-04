@@ -34,18 +34,6 @@
 			"Drago\\": "src"
 		}
 	},
-	"extra": {
-		"drago-tools": {
-			"install": {
-				"copy": {
-					"src/assets/latte": "app/Presentation/Accessory/Widget"
-				}
-			}
-		},
-		"drago-translator": {
-			"translation": "src/Translate"
-		}
-	},
 	"scripts": {
 		"phpstan": "phpstan analyse",
 		"tester": "tester tests -s -C"
