@@ -44,7 +44,6 @@ abstract class ExtraControl extends Control
 
 	/**
 	 * Redirects the presenter and forwards the same arguments as Nette's redirect().
-	 *
 	 * @throws AbortException
 	 */
 	public function addRedirect(string $destination, mixed ...$args): void
